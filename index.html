@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洛克王国：世界 S2赛季争议事件专题</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lockBlue: '#4A90E2',
+                        warnOrange: '#FF6B35',
+                        darkGray: '#333333',
+                        lightGray: '#F5F7FA'
+                    },
+                    fontFamily: {
+                        sans: ['"思源黑体"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-lg;
+            }
+            .nav-active {
+                @apply border-b-2 border-lockBlue text-lockBlue font-bold;
+            }
+        }
+    </style>
+</head>
+<body class="bg-lightGray font-sans text-darkGray">
+    <!-- 1. 首屏Hero -->
+    <section id="hero" class="relative h-screen flex flex-col items-center justify-center text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-lockBlue/80 to-darkGray/90 z-0"></div>
+        <img src="9.jpg" alt="洛克王国背景" class="absolute inset-0 w-full h-full object-cover opacity-30">
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold text-shadow mb-4">从“鸭子坐”到“塔西佗陷阱”</h1>
+            <p class="text-[clamp(1.2rem,3vw,1.8rem)] mb-8">《洛克王国：世界》S2赛季争议事件调查</p>
+            <div class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-warnOrange mb-12">
+                100万楼 · 1300万DAU · 48小时
+            </div>
+            <a href="#nav" class="animate-bounce inline-block">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. 顶部固定导航 -->
+    <nav id="nav" class="sticky top-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="text-xl font-bold text-lockBlue">洛克王国专题</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#section1" class="py-2 nav-active">快讯回溯</a>
+                    <a href="#section2" class="py-2 hover:text-lockBlue">舆情数据</a>
+                    <a href="#section3" class="py-2 hover:text-lockBlue">玩家群像</a>
+                    <a href="#section4" class="py-2 hover:text-lockBlue">深度评论</a>
+                    <a href="#section5" class="py-2 hover:text-lockBlue">行业观察</a>
+                    <a href="#section6" class="py-2 hover:text-lockBlue">交互时间线</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-darkGray">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#section1" class="py-2 border-b hover:text-lockBlue">快讯回溯</a>
+                <a href="#section2" class="py-2 border-b hover:text-lockBlue">舆情数据</a>
+                <a href="#section3" class="py-2 border-b hover:text-lockBlue">玩家群像</a>
+                <a href="#section4" class="py-2 border-b hover:text-lockBlue">深度评论</a>
+                <a href="#section5" class="py-2 border-b hover:text-lockBlue">行业观察</a>
+                <a href="#section6" class="py-2 hover:text-lockBlue">交互时间线</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- 3. 栏目1：消息·快讯 -->
+        <section id="section1" class="mb-20">
+            <h2 class="text-3xl font-bold mb-6 pb-2 border-l-4 border-lockBlue pl-4">消息·快讯｜S2更新“暗改”引爆百万楼：事件48小时回溯</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <p class="mb-4 leading-relaxed">2026年5月21日，《洛克王国：世界》S2赛季更新上线，女角色战败经典“鸭子坐”动作被悄然修改，与男角色动作差异引发玩家强烈不满。短短48小时内，官方账号评论区盖楼超100万，玩家自发发起“5·25不上线”维权行动，成为2026年游戏圈最受关注的争议事件之一。</p>
+                <p class="mb-6 leading-relaxed">5月22日，TapTap官方紧急回应，承诺推出两套动作自定义方案；腾讯官方凌晨发布致歉声明。5月24日，主策划“开水”发游戏内邮件致歉，并补偿价值1600元的S1限定道具与棱镜球。事件虽暂告一段落，但玩家社群分裂、信任危机仍在持续发酵。</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <img src="5.jpg" alt="官方公告截图" class="rounded-md shadow-sm card-hover">
+                    <img src="6.jpg" alt="简易时间线" class="rounded-md shadow-sm card-hover">
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- ✅ 这里是【采访视频】插入位置（栏目1下方） -->
+        <!-- ============================================== -->
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold mb-6 pb-2 border-l-4 border-lockBlue pl-4">视频采访｜玩家真实声音：我们为什么维权？</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="aspect-video w-full bg-black rounded-lg overflow-hidden">
+                    <!-- 👇 把这里的 src 换成你的采访视频链接（本地/在线都可以） -->
+                    <video 
+                        class="w-full h-full object-contain" 
+                        controls 
+                        poster="4.jpg"  <!-- 视频封面图 -->
+                        preload="metadata"
+                    >
+                        <!-- 你的视频文件 -->
+                        <source src="sp1.mp4" type="video/mp4">
+                        你的浏览器不支持视频播放，请更新浏览器。
+                    </video>
+                </div>
+                <p class="mt-4 text-gray-500 text-sm text-center">
+                    采访：洛克王国玩家真实心声 | 视频来源：自制专题采访
+                </p>
+            </div>
+        </section>
+        <!-- ============================================== -->
+        <!-- ✅ 采访视频模块结束 -->
+        <!-- ============================================== -->
+
+        <!-- 4. 栏目2：数据·主稿 -->
+        <section id="section2" class="mb-20">
+            <h2 class="text-3xl font-bold mb-6 pb-2 border-l-4 border-lockBlue pl-4">数据·主稿｜100万楼背后的社群裂变：舆情大数据分析</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="md:col-span-2">
+                        <p class="mb-4 leading-relaxed">本次争议事件舆情爆发呈现“极速扩散、全网共振”特征。数据显示，5月21日至29日期间，微博、小红书、TapTap、B站四大平台相关话题累计阅读量超5亿，讨论量破200万。其中，TapTap官方评论区100万楼成为核心舆论场，玩家情绪从初期不满迅速升级为愤怒、质疑与维权诉求。</p>
+                        <p class="leading-relaxed">情感倾向抽样分析显示，100万楼评论中，反对修改动作占比62%，主张男女平等修改占比21%，中立态度占比12%，无关内容占比5%。高频关键词集中于“情怀”“暗改”“不尊重玩家”“双标”“塔西佗陷阱”等，折射出玩家对IP情怀的珍视与对厂商信任的崩塌。</p>
+                    </div>
+                    <div class="bg-lightGray p-4 rounded-md">
+                        <h3 class="font-bold text-lg mb-3 text-lockBlue">核心数据摘要</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li>• 舆情峰值：5月22日（百万楼爆发）</li>
+                            <li>• 维权参与：超50万玩家响应“5·25不上线”</li>
+                            <li>• 补偿满意度：45%满意，55%认为不足</li>
+                            <li>• 主流媒体报道：36氪、IT之家、游民星空等</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <h3 class="font-bold text-xl mb-4">四平台舆情热度趋势（5.21-5.29）</h3>
+                    <div id="trendChart" class="w-full h-80 bg-lightGray rounded-md p-4"></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-xl mb-4">官号评论情感分布</h3>
+                        <div id="emotionChart" class="w-full h-64 bg-lightGray rounded-md p-4"></div>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-4">高频关键词词云</h3>
+                        <div id="wordCloud" class="w-full h-64 bg-lightGray rounded-md p-4 flex items-center justify-center text-gray-500">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 栏目3：人物·特写 -->
+        <section id="section3" class="mb-20">
+            <h2 class="text-3xl font-bold mb-6 pb-2 border-l-4 border-lockBlue pl-4">人物·特写｜“守护鸭子坐”与“寸土不让”：争议中的玩家群像</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://picsum.photos/id/64/200/200" alt="玩家头像" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg text-center mb-2">情怀守护者｜小夏（女，22岁）</h3>
+                    <p class="text-sm text-gray-600 mb-3">开服老玩家，洛克王国页游10年情怀粉</p>
+                    <p class="text-sm">“鸭子坐不是低俗，是角色的可爱个性，是我们童年的回忆。官方说改就改，根本不尊重老玩家的情怀，这不是审美问题，是态度问题。”</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://picsum.photos/id/65/200/200" alt="玩家头像" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg text-center mb-2">平等诉求者｜阿柠（女，20岁）</h3>
+                    <p class="text-sm text-gray-600 mb-3">S2赛季活跃玩家，关注性别平等</p>
+                    <p class="text-sm">“如果觉得鸭子坐不合适，那男角色的动作也该一起改，凭什么只改女角色？要平等就彻底平等，别搞双重标准，这才是真正的尊重。”</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://picsum.photos/id/91/200/200" alt="玩家头像" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg text-center mb-2">中立技术派｜阿哲（男，23岁）</h3>
+                    <p class="text-sm text-gray-600 mb-3">程序员，玩女号的男性玩家</p>
+                    <p class="text-sm">“别把玩女号和性别绑定，很多男玩家也喜欢女角色的设计。官方暗改确实欠妥，但玩家也没必要极端对立，理性讨论动作设计和自定义功能更重要。”</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://picsum.photos/id/177/200/200" alt="玩家头像" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg text-center mb-2">维权组织者｜老K（男，25岁）</h3>
+                    <p class="text-sm text-gray-600 mb-3">TapTap维权群群主，发起“5·25不上线”</p>
+                    <p class="text-sm">“我们不是要搞事，是要让官方看到玩家的底线。暗改、敷衍、不尊重，一次次消耗我们的信任。理性维权、开发票、不上线，是我们唯一能做的反抗。”</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://picsum.photos/id/219/200/200" alt="玩家头像" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg text-center mb-2">退坑观望者｜阿宇（男，21岁）</h3>
+                    <p class="text-sm text-gray-600 mb-3">S1赛季因精灵强度不满，此次事件爆发点</p>
+                    <p class="text-sm">“S1就各种暗改、不平衡，忍到现在。这次鸭子坐事件只是最后一根稻草，官方根本没把玩家放在眼里。补偿再丰厚，也挽不回信任，先退坑观望，看看后续态度。”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 栏目4：深度·评论 -->
+        <section id="section4" class="mb-20">
+            <h2 class="text-3xl font-bold mb-6 pb-2 border-l-4 border-lockBlue pl-4">深度·评论｜当“情怀IP”撞上“性别政治”：游戏厂商的塔西佗陷阱</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="mb-4 leading-relaxed">《洛克王国：世界》S2赛季的“鸭子坐”争议，本质上是**情怀IP、性别政治、厂商信任**三重矛盾的集中爆发。事件的核心痛点，从来不是一个动作的美丑，而是官方“延后处理、暗改操作、双重标准”引发的信任崩塌，最终将自己推入“塔西佗陷阱”——无论说什么、做什么，玩家都不再相信。</p>
+                        <p class="mb-4 leading-relaxed">从时间线看，官方的决策失误是导火索：公测初期动作存在时不修改，运营两个月、玩家建立情感连接后突然“一刀切”，极易被解读为“向性别舆论妥协”，而非正常的审美调整。这种“延后处理”的侥幸心理，让小问题演变成大危机，也消耗了IP15年积累的情怀资产。</p>
+                        <p class="leading-relaxed">更值得警惕的是“性别政治”对游戏审美的粗暴介入。当所有角色设计、动作细节都被单一性别视角解构，厂商陷入“改也错、不改也错”的两难：不改被骂“低俗”，改被骂“双标”，最终无论如何道歉补偿，都无法获得玩家认可。这种无赢家的“魔法对轰”，正在成为国产游戏的普遍困境。</p>
+                    </div>
+                    <div>
+                        <img src="7.jpg" alt="塔西佗陷阱图解" class="w-full rounded-md shadow-sm mb-6">
+                        <img src="8.jpg" alt="行业争议案例时间线" class="w-full rounded-md shadow-sm">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 栏目5：行业·综述 -->
+        <section id="section5" class="mb-20">
+            <h2 class="text-3xl font-bold mb-6 pb-2 border-l-4 border-lockBlue pl-4">行业·综述｜1300万DAU的代价：从洛克王国看IP改编手游的社群治理</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <p class="mb-6 leading-relaxed">作为2026年现象级IP改编手游，《洛克王国：世界》首日3000万注册、1300万DAU的成绩，印证了经典IP的强大号召力。但本次争议事件也暴露了腾讯魔方工作室在**社群治理、风险评估、玩家沟通**上的系统性缺陷，为整个IP改编手游行业敲响警钟。</p>
+                <div class="mb-8">
+                    <h3 class="font-bold text-xl mb-4">同类IP改编手游争议事件对比</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-lightGray">
+                                    <th class="border p-3 text-left">游戏</th>
+                                    <th class="border p-3 text-left">争议原因</th>
+                                    <th class="border p-3 text-left">官方响应速度</th>
+                                    <th class="border p-3 text-left">信任修复效果</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border p-3">洛克王国：世界</td>
+                                    <td class="border p-3">女角色动作暗改、双重标准</td>
+                                    <td class="border p-3">24小时致歉、48小时补偿</td>
+                                    <td class="border p-3">一般，社群分裂持续</td>
+                                </tr>
+                                <tr class="bg-lightGray/50">
+                                    <td class="border p-3">原神</td>
+                                    <td class="border p-3">角色皮肤修改、强度调整</td>
+                                    <td class="border p-3">72小时回应、长期优化</td>
+                                    <td class="border p-3">较好，玩家接受度高</td>
+                                </tr>
+                                <tr>
+                                    <td class="border p-3">火影忍者手游</td>
+                                    <td class="border p-3">新角色强度失衡、氪金诱导</td>
+                                    <td class="border p-3">48小时补偿、版本回调</td>
+                                    <td class="border p-3">较差，多次争议反复</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <img src="2.jpg" alt="洛克王国IP发展时间轴" class="w-full rounded-md shadow-sm">
+            </div>
+        </section>
+
+        <!-- 8. 栏目6：可视·交互｜全景时间线 -->
+        <section id="section6" class="mb-20">
+            <h2 class="text-3xl font-bold mb-6 pb-2 border-l-4 border-lockBlue pl-4">可视·交互｜争议全景时间线：从公测到百万楼</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="relative">
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gray-300"></div>
+                    <div class="space-y-12 relative">
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <h4 class="font-bold text-lg text-green-600">3月26日｜全平台公测</h4>
+                                <p class="text-sm text-gray-600">首日注册突破3000万，DAU达1300万</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full bg-green-600 z-10"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-6 h-6 rounded-full bg-yellow-500 z-10"></div>
+                            <div class="w-1/2 pl-8">
+                                <h4 class="font-bold text-lg text-yellow-500">4月10日｜S1精灵强度争议</h4>
+                                <p class="text-sm text-gray-600">首发精灵无官方强度标准，玩家不满</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <h4 class="font-bold text-lg text-red-500">5月21日｜S2更新修改动作</h4>
+                                <p class="text-sm text-gray-600">女角色“鸭子坐”被修改，争议爆发</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full bg-red-500 z-10"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-6 h-6 rounded-full bg-red-500 z-10"></div>
+                            <div class="w-1/2 pl-8">
+                                <h4 class="font-bold text-lg text-red-500">5月22日｜百万楼评论+官方致歉</h4>
+                                <p class="text-sm text-gray-600">官号评论破100万，腾讯凌晨致歉</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <h4 class="font-bold text-lg text-orange-500">5月25日｜玩家集体不上线维权</h4>
+                                <p class="text-sm text-gray-600">超50万玩家响应，理性发声、开发票</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full bg-orange-500 z-10"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="w-6 h-6 rounded-full bg-yellow-500 z-10"></div>
+                            <div class="w-1/2 pl-8">
+                                <h4 class="font-bold text-lg text-yellow-500">5月26日｜不停机优化更新</h4>
+                                <p class="text-sm text-gray-600">再次道歉，新内容提前发布</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <h4 class="font-bold text-lg text-green-600">5月29日｜舆情逐步回落</h4>
+                                <p class="text-sm text-gray-600">热度下降，但社群分裂仍持续</p>
+                            </div>
+                            <div class="w-6 h-6 rounded-full bg-green-600 z-10"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-darkGray text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="font-bold text-lg">洛克王国：世界 S2赛季争议事件专题</p>
+                    <p class="text-sm text-gray-400">客观调查、多方平衡、行业反思</p>
+                </div>
+                <div class="text-sm text-gray-400">
+                    <p>编辑团队 | 数据来源：微博、TapTap、36氪、游民星空</p>
+                    <p>© 2026 新闻专题制作 | 版权所有</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                mobileMenu.classList.add('hidden');
+                document.querySelectorAll('#nav a').forEach(link => {
+                    link.classList.remove('nav-active');
+                });
+                this.classList.add('nav-active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.scrollY;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                const navLink = document.querySelector(`#nav a[href="#${section.id}"]`);
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    document.querySelectorAll('#nav a').forEach(link => {
+                        link.classList.remove('nav-active');
+                    });
+                    navLink?.classList.add('nav-active');
+                }
+            });
+        });
+
+        window.onload = function() {
+            const trendChart = echarts.init(document.getElementById('trendChart'));
+            const trendOption = {
+                tooltip: { trigger: 'axis' },
+                legend: { data: ['微博', '小红书', 'TapTap', 'B站'] },
+                grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+                xAxis: {
+                    type: 'category',
+                    data: ['5.21', '5.22', '5.23', '5.24', '5.25', '5.26', '5.27', '5.28', '5.29']
+                },
+                yAxis: { type: 'value', name: '热度指数' },
+                series: [
+                    { name: '微博', type: 'line', data: [20, 95, 80, 65, 75, 50, 40, 35, 30] },
+                    { name: '小红书', type: 'line', data: [15, 70, 60, 55, 60, 45, 35, 30, 25] },
+                    { name: 'TapTap', type: 'line', data: [25, 90, 85, 70, 80, 60, 50, 45, 40] },
+                    { name: 'B站', type: 'line', data: [10, 60, 55, 50, 55, 40, 30, 25, 20] }
+                ]
+            };
+            trendChart.setOption(trendOption);
+            window.addEventListener('resize', () => trendChart.resize());
+
+            const emotionChart = echarts.init(document.getElementById('emotionChart'));
+            const emotionOption = {
+                tooltip: { trigger: 'item' },
+                series: [{
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    data: [
+                        { value: 62, name: '反对修改' },
+                        { value: 21, name: '平等诉求' },
+                        { value: 12, name: '中立' },
+                        { value: 5, name: '无关' }
+                    ],
+                    label: { show: true, formatter: '{b}: {c}%' }
+                }]
+            };
+            emotionChart.setOption(emotionOption);
+            window.addEventListener('resize', () => emotionChart.resize());
+        };
+    </script>
+</body>
+</html>
